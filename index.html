@@ -8,7 +8,7 @@
 const opts=[...document.querySelectorAll('.option')];opts.forEach(b=>b.addEventListener('click',()=>{opts.forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.toggle('correct',o.dataset.answer==='B')});const yes=b.dataset.answer==='B';document.getElementById('explain').innerHTML='<strong>'+(yes?'Correct — 0.45 m/s.':'The correct answer is 0.45 m/s.')+'</strong>0.45 lies between 0.09 and 0.9. Speed = 9 ÷ 20 confirms it. This illustrates the pattern; it does not establish its reliability.';}));
 // Commercial launch must be explicitly enabled on a suitable host.
 // Use a dedicated public order number in international format, digits only.
-const config={ordersOpen:false,whatsappNumber:""};
+const config={ordersOpen:false,whatsappNumber:"919392955342"};
 const buy=document.getElementById('buy');
 if(config.ordersOpen && /^[1-9]\d{7,14}$/.test(config.whatsappNumber)){document.getElementById('preview').hidden=true;document.getElementById('status').textContent='Manual payment confirmation and PDF delivery.';buy.disabled=false;buy.addEventListener('click',()=>{const ref=new URLSearchParams(location.search).get('ref');const code=ref&&/^[\w-]{1,40}$/.test(ref)?' Referral: '+ref:'';const message='Hi! I would like to order EXAM DNA JEE Main Worked Edition (₹99). Please share payment details.'+code;location.href='https://wa.me/'+config.whatsappNumber+'?text='+encodeURIComponent(message);});}
 </script></body></html>
